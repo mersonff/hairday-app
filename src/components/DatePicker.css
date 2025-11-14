@@ -1,0 +1,142 @@
+.datepicker-container {
+  position: relative;
+}
+
+.datepicker-display {
+  cursor: pointer;
+  user-select: none;
+}
+
+.datepicker-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: var(--gray-700);
+  border: 1px solid var(--gray-500);
+  border-radius: 8px;
+  padding: 20px;
+  z-index: 1000;
+  min-width: 320px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Para datepickers em containers largos (sidebar), alinhar à esquerda */
+.form-group .datepicker-dropdown {
+  left: 0;
+  right: auto;
+}
+
+.datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.datepicker-month {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-100);
+  line-height: 24px;
+}
+
+.datepicker-nav {
+  width: 32px;
+  height: 32px;
+  background-color: transparent;
+  border: 1px solid var(--gray-500);
+  border-radius: 4px;
+  color: var(--gray-200);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.datepicker-nav:hover {
+  background-color: var(--gray-600);
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.datepicker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.datepicker-weekday {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-300);
+  padding: 8px;
+  line-height: 20px;
+}
+
+.datepicker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.datepicker-day {
+  aspect-ratio: 1;
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--gray-200);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Catamaran', sans-serif;
+  line-height: 20px;
+}
+
+.datepicker-day:not(:disabled):hover {
+  background-color: var(--gray-600);
+  color: var(--gray-100);
+}
+
+.datepicker-day.other-month {
+  color: var(--gray-400);
+  cursor: not-allowed;
+}
+
+.datepicker-day.today {
+  font-weight: 700;
+  color: var(--gray-100);
+  position: relative;
+}
+
+.datepicker-day.today::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 2px;
+  background-color: var(--yellow);
+  border-radius: 1px;
+}
+
+.datepicker-day.selected {
+  background-color: var(--yellow);
+  color: var(--gray-900);
+  font-weight: 700;
+}
+
+.datepicker-day.selected:hover {
+  background-color: var(--yellow);
+  color: var(--gray-900);
+}
+
+.datepicker-day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
